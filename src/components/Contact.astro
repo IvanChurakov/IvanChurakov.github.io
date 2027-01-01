@@ -1,0 +1,15 @@
+---
+import Section from './Section.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+---
+<Section id="contact" title={t.contact.title}>
+  <p class="max-w-2xl text-xl">{t.contact.text}</p>
+  <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <a href="mailto:vanya.churakov01@gmail.com" class="break-all rounded-md bg-accent px-7 py-3 text-lg font-semibold text-on-accent">vanya.churakov01@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ivan-churakov-dev" class="py-2 text-lg underline underline-offset-4">{t.hero.linkedin}</a>
+  </div>
+  <p class="mt-12 text-muted">{t.contact.education}</p>
+  <p class="text-muted">{t.contact.languages}</p>
+</Section>

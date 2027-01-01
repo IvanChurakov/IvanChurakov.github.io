@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import Pcf from './Pcf.astro';
+import AiFlow from './AiFlow.astro';
+import Contact from './Contact.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+  <Header t={t} lang={lang} />
+  <main>
+    <Hero t={t} />
+    <Experience t={t} />
+    <Skills t={t} />
+    <Pcf t={t} />
+    <AiFlow t={t} />
+    <Contact t={t} />
+  </main>
+</Base>
+<script>
+  import '../scripts/motion';
+</script>

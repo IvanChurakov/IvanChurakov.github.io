@@ -1,0 +1,29 @@
+---
+import Section from './Section.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const learn = 'https://learn.microsoft.com/api/credentials/share';
+const certificates = [
+  ['Microsoft Certified: Azure AI Apps and Agents Developer Associate', '2026', `${learn}/en-us/IvanChurakov-8937/131A7B888B20CFA3`],
+  ['Microsoft Certified: Azure AI Fundamentals', '2026', `${learn}/en-us/IvanChurakov-8937/FECCE3772C2D3638`],
+  ['Microsoft Certified: Power Platform Developer Associate (PL-400)', '2026', `${learn}/en-us/IvanChurakov-8937/81527B6CEFBD9A9A`],
+  ['Microsoft Applied Skills: Create agents in Microsoft Copilot Studio', '2025', `${learn}/en-gb/IvanChurakov-8937/851735AEBB359CAE`],
+];
+---
+<Section id="skills" title={t.skills.title}>
+  <dl class="grid gap-5">
+    {Object.values(t.skills.groups).map((g) => (
+      <div class="gap-8 md:grid md:grid-cols-[18rem_1fr]">
+        <dt class="font-semibold text-accent">{g.name}</dt>
+        <dd class="text-lg">{g.items}</dd>
+      </div>
+    ))}
+  </dl>
+  <h3 class="mb-4 mt-12 text-2xl font-semibold">{t.skills.certificates}</h3>
+  <ul class="grid gap-3">
+    {certificates.map(([name, year, href]) => (
+      <li><a href={href} class="underline underline-offset-4">{name}</a> <span class="text-muted">{year}</span></li>
+    ))}
+  </ul>
+</Section>

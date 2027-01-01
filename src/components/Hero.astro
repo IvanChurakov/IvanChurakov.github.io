@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/photo.webp';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const stages = [
+  [t.path.junior, t.path.juniorMeta],
+  [t.path.engineer, t.path.engineerMeta],
+  [t.path.senior, t.path.seniorMeta],
+];
+---
+<section id="top" class="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-between gap-8 px-5 py-8 sm:px-8">
+  <div class="grid flex-1 items-center gap-6 md:grid-cols-[1.6fr_1fr]">
+    <div>
+      <h1 data-reveal class="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl lg:text-8xl">{t.hero.name}</h1>
+      <p data-reveal class="mt-4 text-2xl font-semibold leading-tight text-accent sm:text-3xl">{t.hero.role}</p>
+      <p data-reveal class="mt-4 max-w-xl text-lg leading-snug text-muted">{t.hero.summary}</p>
+      <div data-reveal class="no-print mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="mailto:vanya.churakov01@gmail.com" class="rounded-md bg-accent px-7 py-3 text-lg font-semibold text-on-accent">{t.hero.contact}</a>
+        <a href="https://www.linkedin.com/in/ivan-churakov-dev" class="py-2 text-lg underline underline-offset-4">{t.hero.linkedin}</a>
+      </div>
+      <p data-reveal class="mt-4 text-muted">{t.hero.location}</p>
+    </div>
+    <Image src={photo} alt={t.hero.name} widths={[224, 288, 576]} sizes="(min-width: 768px) 288px, 112px" loading="eager" fetchpriority="high" class="no-print order-first size-28 rounded-full object-cover md:order-none md:size-72 md:justify-self-end" />
+  </div>
+  <ul class="grid gap-4 sm:grid-cols-3">
+    {Object.values(t.facts).map((f) => (
+      <li data-reveal><span class="block text-2xl font-bold">{f.value}</span><span class="text-muted">{f.label}</span></li>
+    ))}
+  </ul>
+  <ol aria-label={t.path.label} class="grid gap-1 md:grid-cols-3">
+    {stages.map(([title, meta], i) => (
+      <li data-reveal class:list={['stage px-5 py-3 md:px-8', i === stages.length - 1 ? 'bg-accent text-on-accent' : 'bg-soft']}>
+        <span class="block text-lg font-semibold leading-tight">{title}</span>
+        <span class="block">{meta}</span>
+      </li>
+    ))}
+  </ol>
+</section>

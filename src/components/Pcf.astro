@@ -1,0 +1,15 @@
+---
+import Section from './Section.astro';
+import Kanban from '../demo/Kanban';
+import FieldDemo from '../demo/FieldDemo';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+---
+<Section id="pcf" title={t.pcf.title}>
+  <p class="mb-2 max-w-2xl text-lg">{t.pcf.intro}</p>
+  <p class="mb-8 max-w-2xl text-muted">{t.pcf.note}</p>
+  <Kanban client:visible t={t.pcf.board} />
+  <h3 class="mb-4 mt-12 text-2xl font-semibold">{t.pcf.field.title}</h3>
+  <FieldDemo client:visible t={t.pcf.field} />
+</Section>

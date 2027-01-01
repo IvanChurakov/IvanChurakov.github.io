@@ -1,0 +1,20 @@
+---
+import Section from './Section.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const steps = Object.values(t.ai.steps);
+---
+<Section id="ai" title={t.ai.title}>
+  <p class="mb-8 max-w-2xl text-lg">{t.ai.intro}</p>
+  <ol class="grid gap-1 md:grid-cols-3">
+    {steps.map((s) => (
+      <li data-step class="stage bg-soft px-5 py-5 md:px-8">
+        <h3 class="text-xl font-semibold">{s.name}</h3>
+        <p class="text-accent">{s.command}</p>
+        <p class="mt-2">{s.text}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-8 max-w-2xl text-lg">{t.ai.extra}</p>
+</Section>

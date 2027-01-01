@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-sans-3";
+
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff; --ink: #16201f; --muted: #4d5c5a; --line: #cfd9d7;
+  --accent: #0b6459; --on-accent: #ffffff; --soft: #e6f1ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111716; --ink: #eef3f2; --muted: #a7b7b4; --line: #2d3a38;
+    --accent: #5fd0bd; --on-accent: #06201c; --soft: #17302c;
+  }
+}
+@theme inline {
+  --font-sans: "Source Sans 3 Variable", "Segoe UI", sans-serif;
+  --color-paper: var(--paper); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent); --color-soft: var(--soft);
+}
+html { background: var(--paper); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Dynamics-style process stages: arrow shapes side by side, stacked on phones */
+@media (min-width: 48rem) {
+  .stage { clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%, 1.25rem 50%); }
+  .stage:first-child { clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 50%, calc(100% - 1.25rem) 100%, 0 100%); }
+}
+
+html { scroll-padding-top: 4.5rem; }
+
+/* Printing or "Save as PDF" gives a plain resume */
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #333; --line: #bbb; --accent: #0b6459; --soft: #fff; color-scheme: light; }
+  header, #pcf, .no-print { display: none !important; }
+  [data-reveal], [data-step] { opacity: 1 !important; transform: none !important; }
+  section { min-height: 0 !important; padding-block: 1rem !important; }
+  .stage { clip-path: none !important; }
+  li[data-step] { break-inside: avoid; }
+}

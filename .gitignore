@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.taste-skill/
+*.docx
+*.pdf
+/photo.jpg
+design/
+# internal notes and local-only files
+PROMPT.md
+docs/
+.claude/
+tests/private-names.txt
