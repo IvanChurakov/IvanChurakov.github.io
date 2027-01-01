@@ -39,3 +39,10 @@ test('link preview and language tags are in the static HTML', () => {
     for (const needle of ['property="og:title"', 'property="og:image"', 'hreflang="uk"', 'rel="icon"']) assert.ok(html.includes(needle), `${page}: ${needle}`);
   }
 });
+test('experience reads top to bottom, from junior to senior', () => {
+  for (const page of pages) {
+    const section = read(page).split('id="experience"')[1].split('id="skills"')[0];
+    const roles = [...section.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
+    assert.deepEqual(roles, ['Junior Software Engineer', 'Software Engineer', 'Senior Software Engineer'], page);
+  }
+});

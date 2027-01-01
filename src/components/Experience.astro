@@ -3,13 +3,14 @@ import Section from './Section.astro';
 import type { Dict } from '../i18n';
 interface Props { t: Dict }
 const { t } = Astro.props;
-const jobs = Object.values(t.experience.jobs);
+// the dictionary lists the newest job first; the page reads from the first job to the current one
+const jobs = Object.values(t.experience.jobs).reverse();
 ---
 <Section id="experience" title={t.experience.title}>
   <ol class="grid gap-12 border-l-2 border-line pl-6">
     {jobs.map((job, i) => (
       <li data-step class="relative md:grid md:grid-cols-[18rem_1fr] md:gap-8">
-        <span aria-hidden="true" class:list={['absolute -left-[2.05rem] top-1.5 size-3.5 rounded-full border-2 border-accent', i === 0 ? 'bg-accent' : 'bg-paper']} />
+        <span aria-hidden="true" class:list={['absolute -left-[2.05rem] top-1.5 size-3.5 rounded-full border-2 border-accent', i === jobs.length - 1 ? 'bg-accent' : 'bg-paper']} />
         <div>
           <h3 class="text-xl font-semibold leading-tight">{job.role}</h3>
           <p class="text-accent">{job.company}</p>
